@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>        
+    {% block title %}
+    {% endblock %}
+</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Arial;
+    background:#141414;
+    color:white;
+}
+
+/* HEADER */
+header {
+    background:#0f0f0f;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #222;
+}
+
+.logo {
+    font-size:26px;
+    color:#e50914;
+    font-weight:bold;
+}
+
+.menu {
+    display:flex;
+    align-items:center;
+}
+
+.menu button {
+    margin:0 6px;
+    padding:6px 12px;
+    background:transparent;
+    border:1px solid #333;
+    color:#ccc;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu button:hover,
+.menu button.active {
+    background:#e50914;
+    color:white;
+}
+
+.favorite-top {
+    font-size:22px;
+    margin-left:10px;
+    cursor:pointer;
+    color:#555;
+}
+.favorite-top.active { color:#e50914; }
+
+.search {
+    margin-left:10px;
+    padding:6px;
+    border-radius:6px;
+    border:none;
+    outline:none;
+    background:#222;
+    color:white;
+}
+
+/* GRID */
+.container {
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card {
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.card img {
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.card:hover img {
+    transform:scale(1.1);
+    filter:brightness(0.7);
+}
+
+/* overlay */
+.card-info {
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:10px;
+    background:linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+.card-title {
+    font-size:16px;
+    font-weight:bold;
+}
+
+.card-sub {
+    font-size:12px;
+    color:#aaa;
+}
+
+/* heart */
+.favorite {
+    position:absolute;
+    top:10px;
+    right:10px;
+    font-size:20px;
+    color:rgba(255,255,255,0.5);
+}
+.favorite.active { color:#e50914; }
+
+/* MOVIE PAGE */
+.movie-page {
+    display:none;
+    padding:20px;
+}
+
+.movie-page.active { display:block; }
+
+.movie-container {
+    display:flex;
+    gap:20px;
+}
+
+.movie-container img {
+    width:250px;
+    border-radius:10px;
+}
+
+.favorite-page {
+    cursor:pointer;
+    font-size:24px;
+    color:#666;
+}
+.favorite-page.active { color:#e50914; }
+
+.stars span {
+    font-size:28px;
+    cursor:pointer;
+    color:#555;
+}
+.stars span.active { color:gold; }
+
+.back-btn {
+    margin-bottom:15px;
+    cursor:pointer;
+    color:#e50914;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MOVIES</div>
+
+    <div class="menu">
+        <button onclick="setType('all')">Все</button>
+        <button onclick="setType('movie')">Фильмы</button>
+        <button onclick="setType('series')">Сериалы</button>
+        <button onclick="setType('cartoon')">Мультфильмы</button>
+        <button onclick="setType('anime')">Мультсериалы</button>
+
+        <span class="favorite-top" onclick="toggleFavoritesMode()">❤️</span>
+
+        <input class="search" id="searchInput" placeholder="Поиск">
+    </div>
+</header>
+{% block content %}    
+{% endblock %}
+
+
+</body>
+</html>

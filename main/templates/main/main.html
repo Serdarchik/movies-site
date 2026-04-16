@@ -1,0 +1,20 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}MovieSite{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% for el in all_movies %}
+        <a href="{% url 'movie' el.id %}" class="card">
+        <img src="{{ el.img }}" alt="{{ el.title }}">
+
+            <div class="card-info">
+                <div class="card-title">{{ el.title }}</div>
+                <div class="card-sub">{{ el.anons }}</div>
+            </div>
+        </a>
+    {% empty %}
+        <p>Фильмов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}
